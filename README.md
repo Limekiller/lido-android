@@ -5,6 +5,16 @@ An Android/GoogleTV app for [Lido](https://github.com/Limekiller/lido)
 Install on your TV now to access Lido directly from your TV, using your remote to navigate!
 
 ### Download below:
+
+##### December 27, 2026 release
+- Update API targets
+- Prevent back navigation when keyboard is open
+- Improve handling of remote button presses
+- Support for remote play/pause button
+- On resume, don't navigate back to homepage automatically
+
+[lido_android_20261227.apk](https://github.com/Limekiller/lido-android/releases/download/v20261227/lido_android_20261227.apk)
+
 ##### April 09, 2025 release
 - Enable initial support for context-menu on long press
 
