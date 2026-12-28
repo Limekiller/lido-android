@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.bryceyoder.lido"
     tools:ignore="MissingLeanbackLauncher">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -24,7 +23,6 @@
             android:banner="@drawable/lido"
             android:icon="@drawable/lido"
             android:logo="@drawable/lido"
-            android:screenOrientation="landscape"
             tools:ignore="WrongManifestParent"
             android:exported="true"
             android:background="#353535">

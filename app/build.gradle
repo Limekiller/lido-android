@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace 'com.bryceyoder.lido'
-    compileSdk 32
+    compileSdk 37
 
     defaultConfig {
         applicationId "com.bryceyoder.lido"
-        minSdk 21
-        targetSdk 32
+        minSdk 24
+        targetSdk 37
         versionCode 1
         versionName "1.0"
 
@@ -27,9 +27,10 @@ android {
 dependencies {
     def lottieVersion = "5.2.0"
     implementation "com.airbnb.android:lottie:$lottieVersion"
-    implementation 'androidx.core:core-ktx:1.7.0'
-    implementation 'androidx.leanback:leanback:1.0.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'com.google.android.material:material:1.5.0'
-    implementation 'com.squareup.okhttp3:okhttp:3.10.0'
+    implementation "androidx.activity:activity-ktx:1.13.1"
+    implementation 'androidx.core:core-ktx:1.20.0'
+    implementation 'androidx.leanback:leanback:1.2.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 }

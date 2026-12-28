@@ -1,22 +1,25 @@
 package com.bryceyoder.lido;
 
-import android.app.Activity;
+import android.net.Uri;
 import android.net.http.SslError;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.util.Log;
+import android.view.View;
 import android.webkit.CookieManager;
-import android.webkit.CookieSyncManager;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceError;
 import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-
-public class MainActivity extends Activity {
+public class MainActivity extends AppCompatActivity {
     private String domain;
     private String sessionToken;
     private WebView webView;
@@ -33,12 +36,22 @@ public class MainActivity extends Activity {
             }
         }
 
+        OnBackPressedCallback onBackPressed = new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {}
+        };
+        getOnBackPressedDispatcher().addCallback(this, onBackPressed);
+
         setContentView(R.layout.activity_main);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+
+        if (this.webView != null) {
+            return;
+        }
 
         this.webView = findViewById(R.id.main_webview);
         WebSettings webSettings = webView.getSettings();
@@ -51,8 +64,10 @@ public class MainActivity extends Activity {
         // rewrite them to https://. Also, ignore certificate errors.
         webView.setWebViewClient(new WebViewClient() {
             @Override
-            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                Toast.makeText(MainActivity.this, description, Toast.LENGTH_SHORT).show();
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                Toast.makeText(MainActivity.this,
+                        error.getDescription() + " (" + error.getErrorCode() + ")",
+                        Toast.LENGTH_SHORT).show();
             }
 
             @Override
@@ -61,7 +76,8 @@ public class MainActivity extends Activity {
             }
 
             @Override
-            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl().toString();
                 if (url.startsWith("http://")) {
                     url = url.replace("http://", "https://");
                     view.loadUrl(url);
@@ -77,8 +93,7 @@ public class MainActivity extends Activity {
 
         // Using 720p as a base with scale at 80,
         // determine what scale should be for current resolution
-        DisplayMetrics metrics = new DisplayMetrics();
-        getWindowManager().getDefaultDisplay().getMetrics(metrics);
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
 
         int height = metrics.heightPixels;
         double multiplier = (height / 720.0);
@@ -88,15 +103,5 @@ public class MainActivity extends Activity {
         webView.setInitialScale((int)scale);
 
         webView.loadUrl("https://" + this.domain);
-    }
-
-    @Override
-    public void onBackPressed() {
-        Log.d("why", "why");
-        if(webView.canGoBack()){
-            webView.goBack();
-        } else {
-            finish();
-        }
     }
 }

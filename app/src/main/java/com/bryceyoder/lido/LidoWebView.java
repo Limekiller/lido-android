@@ -1,16 +1,23 @@
 package com.bryceyoder.lido;
 
 import android.content.Context;
+import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.View;
 import android.webkit.WebView;
 
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
 public class LidoWebView extends WebView {
+
     public LidoWebView(Context context, AttributeSet attrs) { super(context, attrs); }
 
     // Map AndroidTV remote keyCodes to JavaScript keyCodes
@@ -20,6 +27,8 @@ public class LidoWebView extends WebView {
         put(20, new String[] {"40", "ArrowDown"}); // down
         put(21, new String[] {"37", "ArrowLeft"}); // left
         put(23, new String[] {"13", "Enter"}); // enter
+        put(66, new String[] {"13", "Enter"}); // enter (dev)
+        put(85, new String[] {"32", "Space"}); // play/pause
         put(4, new String[] {"0", "None"}); // back (but don't do anything)
     }};
 
@@ -40,6 +49,10 @@ public class LidoWebView extends WebView {
     public boolean dispatchKeyEvent(KeyEvent event) {
         final int keyCode = event.getKeyCode();
         final int keyAction = event.getAction();
+
+        if (keyCodeList.get(keyCode) == null) {
+            return true;
+        }
 
         if (keyAction == KeyEvent.ACTION_DOWN) {
             // Most operations we perform on key down, except for Enter
@@ -125,15 +138,21 @@ public class LidoWebView extends WebView {
             if (contextMenuOpen) {
                 contextMenuOpen = false;
                 loadUrl("javascript:document.body.click();");
-                return true;
-            }
+            } else {
+                Rect displayFrame = new Rect();
+                this.getWindowVisibleDisplayFrame(displayFrame);
+                boolean open = (
+                    (this.getRootView().getHeight() - displayFrame.bottom - displayFrame.top)
+                    > this.getRootView().getHeight() * 0.15
+                );
 
-            if (this.canGoBack()) {
-                this.goBack();
+                if (this.canGoBack() && !open){
+                    this.goBack();
+                }
             }
-
             return true;
         }
+
         return false;
     }
 }
